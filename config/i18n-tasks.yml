@@ -1,0 +1,49 @@
+# i18n-tasks finds and manages missing and unused translations: https://github.com/glebm/i18n-tasks
+
+# The "main" locale.
+base_locale: en
+data:
+  read:
+    - config/locales/%{locale}.yml
+    - config/locales/**/*.%{locale}.yml
+
+  write:
+    - ['{devise, simple_form, doorkeeper}.*', 'config/locales/\1.%{locale}.yml']
+    - config/locales/%{locale}.yml
+
+  yaml:
+    write:
+      line_width: -1
+
+search:
+  strict: false
+  paths:
+    - app/
+    - config/initializers/simple_form.rb
+    - config/navigation.rb
+
+  exclude:
+    - app/javascript
+
+  ast_matchers:
+    - 'I18n::Tasks::Scanners::AstMatchers::DefaultI18nSubjectMatcher'
+
+ignore_missing:
+  - 'date.order' # From rails-i18n, used in DOB input
+
+ignore_unused:
+  - 'activerecord.attributes.*'
+  - 'activerecord.errors.*'
+  - '{devise,pagination,doorkeeper}.*'
+  - '{date,datetime,time,number}.*'
+  - 'simple_form.{hints,labels}.*'
+  - 'simple_form.{required}.:'
+  - 'errors.messages.*'
+  - 'notification_mailer.admin.*' # Used in Notification::PROPERTIES
+  - 'admin.terms_of_service.generate' # temporarily disabled
+
+ignore_inconsistent_interpolations:
+  - '*.one'
+  - 'admin.trends.statuses.shared_by.*'
+  - 'admin.terms_of_service.preview.send_to_all.two'
+  - 'user_mailer.welcome.hashtags_recent_count.two'
